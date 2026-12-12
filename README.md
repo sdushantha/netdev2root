@@ -119,7 +119,6 @@ the config path is outside it.
 docker compose up -d --build
 docker compose exec -u user lab id
 docker compose exec -u user lab ./netdev2root.sh
-docker compose down -v
 ```
 
 The lab uses Debian 13 pinned to an immutable snapshot from 2026-01-01, so it

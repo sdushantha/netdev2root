@@ -29,8 +29,8 @@ I found this vulnerability myself during agentic vulnerability research on
 Tails. It turned out the issue had already been reported, but as of 2026-12-12, no CVE has been assigned for it, and it does not seem to be widely
 known.
 
-It is publicly tracked in
-[Debian #1148985](https://bugs.debian.org/1148985) and has a public fix and
+It is publicly tracked as
+[TEMP-1148985-A50803](https://security-tracker.debian.org/tracker/TEMP-1148985-A50803) and has a public fix and
 patch. An exploit is straightforward to reconstruct from that information, so I
 am publishing the PoC to give defenders and users a clear reproduction.
 
@@ -57,8 +57,7 @@ only the final component, while the rename target is still `confname`. The
 ## Why netdev?
 
 Upstream's D-Bus policy is root-only. Debian's
-`02_dbus_group_policy.patch` (2007,
-[#412179](https://bugs.debian.org/412179)) grants the `netdev` group access,
+`02_dbus_group_policy.patch` ([#412179](https://bugs.debian.org/412179)) grants the `netdev` group access,
 and the service runs its control socket with `GROUP=netdev`. So `netdev`
 members can reach the root daemon over D-Bus and over the control socket
 (`INTERFACE_ADD`/`SAVE_CONFIG`). Without the group grant, only root can trigger

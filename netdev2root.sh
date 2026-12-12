@@ -1,9 +1,8 @@
 #!/bin/sh
 #
-# netdev2root
 # PoC by Siddharth Dushantha (GH @sdushantha | X @sidheart)
 #
-# Unpatched wpa_supplicant only (no -x<prefix>).
+
 
 IFACE=${1:-${IFACE:-$(ip -o -4 route show default 2>/dev/null | awk '{print $5; exit}')}}
 IFACE=${IFACE:-eth0}

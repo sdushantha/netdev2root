@@ -1,0 +1,12 @@
+services:
+  lab:
+    build:
+      context: .
+      dockerfile: lab/Dockerfile
+    container_name: netdev2root-lab
+    platform: linux/amd64
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    stdin_open: true
+    tty: true

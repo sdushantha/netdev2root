@@ -25,7 +25,7 @@ interface you use, pass it explicitly:
 
 ## Why publish this?
 
-I found this vulnerability myself during agentic vulnerability research on
+I found this vulnerability myself during AI driven vulnerability research on
 Tails. It turned out the issue had already been reported, but as of 2026-12-12, no CVE has been assigned for it, and it does not seem to be widely
 known.
 
